@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>学习笔记系统 - 复试项目</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f8f9fa; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 15px; margin-bottom: 30px; }
+        .nav { background: white; padding: 15px; border-radius: 10px; margin-bottom: 20px; display: flex; gap: 15px; }
+        .nav a { color: #667eea; text-decoration: none; padding: 8px 15px; border-radius: 5px; }
+        .nav a:hover { background: #f0f0f0; }
+        .note-card { background: white; padding: 20px; margin-bottom: 15px; border-radius: 10px; box-shadow: 0 3px 15px rgba(0,0,0,0.1); }
+        .note-title { color: #333; font-size: 20px; margin-bottom: 10px; }
+        .note-meta { color: #666; font-size: 14px; margin-bottom: 10px; }
+        .note-category { background: #e9ecef; padding: 3px 10px; border-radius: 15px; font-size: 12px; }
+        .btn { background: #667eea; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .stats { background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 学习笔记管理系统</h1>
+            <p>计算机专业研究生复试项目展示</p>
+        </div>
+        
+        <div class="nav">
+            <a href="/">🏠 首页</a>
+            <a href="/add">➕ 添加笔记</a>
+            <a href="/search">🔍 搜索</a>
+            <a href="/about">ℹ️ 关于</a>
+            <a href="/api/notes" target="_blank">📊 API数据</a>
+        </div>
+        
+        <div class="stats">
+            <h3>📈 项目统计</h3>
+            <p>总笔记数: {{ total_notes }} 条 | 分类数量: {{ categories|length }} 个</p>
+        </div>
+        
+        <h2>我的学习笔记</h2>
+        
+        {% if notes %}
+            {% for note in notes %}
+            <div class="note-card">
+                <h3 class="note-title">{{ note.title }}</h3>
+                <div class="note-meta">
+                    <span class="note-category">{{ note.category }}</span>
+                    <span style="margin-left: 15px;">📅 {{ note.date }}</span>
+                </div>
+                <p>{{ note.content[:100] }}...</p>
+                <a href="/note/{{ note.id }}" class="btn">查看详情</a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>暂无笔记，<a href="/add">添加第一条笔记</a></p>
+        {% endif %}
+        
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: white; border-radius: 10px;">
+            <h3>🎯 复试项目要点</h3>
+            <p>1. 完整Web开发流程 | 2. RESTful API设计 | 3. 前后端交互 | 4. 项目部署</p>
+            <p>GitHub仓库: <a href="https://github.com/3292993627-cell/interview-project">interview-project</a></p>
+        </div>
+    </div>
+</body>
+</html>

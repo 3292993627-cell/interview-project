@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ note.title }} - 笔记详情</title>
+    <style>
+        body { font-family: Arial; max-width: 800px; margin: 40px auto; padding: 20px; }
+        .note-detail { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .back-btn { background: #667eea; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="note-detail">
+        <h1>{{ note.title }}</h1>
+        <p><strong>分类:</strong> {{ note.category }} | <strong>日期:</strong> {{ note.date }}</p>
+        <hr>
+        <p>{{ note.content }}</p>
+        <br>
+        <a href="/" class="back-btn">← 返回首页</a>
+    </div>
+</body>
+</html>
